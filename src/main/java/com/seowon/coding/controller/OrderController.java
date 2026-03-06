@@ -83,6 +83,6 @@ public class OrderController {
             return ResponseEntity.notFound().build();
         }
 
-        return ResponseEntity.created();
+        return ResponseEntity.created(URI.create("locationUrl")).build();
     }
 }
