@@ -168,12 +168,18 @@ public class OrderService {
      */
     @Transactional
     public void bulkShipOrdersParent(String jobId, List<Long> orderIds) {
+        // 프로세싱 스테이터스 객체를 DB에서 JobId를 통해 조회 해온다
+        // 이때 결과가 없으면 파라미터로 전달된 jobId로 객체를 생성하여 DB에 저장 후 해당 객체를 가져온다
         ProcessingStatus ps = processingStatusRepository.findByJobId(jobId)
                 .orElseGet(() -> processingStatusRepository.save(ProcessingStatus.builder().jobId(jobId).build()));
+        // 주문한 아이디 리스트가 null이라면 0개를 null이 아니라면 주문 목록의 사이즈를 저장한다
         ps.markRunning(orderIds == null ? 0 : orderIds.size());
+        // updatedAt과 상태를 진행중으로 변경 후 DB에 저장 한다
         processingStatusRepository.save(ps);
 
         int processed = 0;
+        // 주문 목록을 반복을 돌며 작업을 처리하고 하나의 주문 번호 작업이 끝날때마다 updateProgressRequiresNew 메서드를 통해
+        // 몇번째 작업이 진행중인지 총 몇개를 작업해야하는지의 상태를 업데이트 한다
         for (Long orderId : (orderIds == null ? List.<Long>of() : orderIds)) {
             try {
                 // 오래 걸리는 작업 이라는 가정 시뮬레이션 (예: 외부 시스템 연동, 대용량 계산 등)
@@ -183,6 +189,7 @@ public class OrderService {
             } catch (Exception e) {
             }
         }
+        // 작업이 전부 끝나면 작업 상태를 컴플리트로 바꾸고 DB에 저장한다
         ps = processingStatusRepository.findByJobId(jobId).orElse(ps);
         ps.markCompleted();
         processingStatusRepository.save(ps);
