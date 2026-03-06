@@ -70,19 +70,19 @@ public class OrderController {
      */
     //
 
-//    @PostMapping()
-//    public ResponseEntity<Void> createdOrder(@ModelAttribute OrderDTO orderDTO) {
-//
-//        Order order = orderService.placeOrder(orderDTO.getCustomerName()
-//                , orderDTO.getCustomerEmail()
-//                , orderDTO.getProducts().stream().map(entity -> entity.getProductId()).toList()
-//                , orderDTO.getProducts().stream().map(entity -> entity.getQuantity()).toList());
-//
-//        if(order == null) {
-//
-//            return ResponseEntity.notFound().build();
-//        }
-//
-//        return ResponseEntity.created();
-//    }
+    @PostMapping()
+    public ResponseEntity<Void> createdOrder(@ModelAttribute OrderDTO orderDTO) {
+
+        Order order = orderService.placeOrder(orderDTO.getCustomerName()
+                , orderDTO.getCustomerEmail()
+                , orderDTO.getProducts().stream().map(entity -> entity.getProductId()).toList()
+                , orderDTO.getProducts().stream().map(entity -> entity.getQuantity()).toList());
+
+        if(order == null) {
+
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.created();
+    }
 }

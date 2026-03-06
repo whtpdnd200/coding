@@ -81,15 +81,15 @@ public class OrderService {
 
             orderRepository.save(order);
 
-            for(Long id : productIds) {
+            for(int i = 0; i < productIds.size(); i++) {
 
-                Optional<Product> optionalProduct = productService.getProductById(id);
+                Optional<Product> optionalProduct = productService.getProductById(productIds.get(i));
 
                 if(optionalProduct.isPresent()) {
 
                     Product product = optionalProduct.get();
 
-                    product.decreaseStock();
+                    product.decreaseStock(quantities.get(i));
                 }
             }
 
@@ -97,7 +97,7 @@ public class OrderService {
 
             return null;
         }
-        return null;
+        return order;
     }
 
     /**
