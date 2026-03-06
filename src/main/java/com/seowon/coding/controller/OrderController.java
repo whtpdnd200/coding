@@ -1,12 +1,14 @@
 package com.seowon.coding.controller;
 
 import com.seowon.coding.domain.model.Order;
+import com.seowon.coding.service.OrderDTO;
 import com.seowon.coding.service.OrderService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.net.URI;
 import java.util.List;
 
 @RestController
@@ -67,4 +69,20 @@ public class OrderController {
      * }
      */
     //
+
+//    @PostMapping()
+//    public ResponseEntity<Void> createdOrder(@ModelAttribute OrderDTO orderDTO) {
+//
+//        Order order = orderService.placeOrder(orderDTO.getCustomerName()
+//                , orderDTO.getCustomerEmail()
+//                , orderDTO.getProducts().stream().map(entity -> entity.getProductId()).toList()
+//                , orderDTO.getProducts().stream().map(entity -> entity.getQuantity()).toList());
+//
+//        if(order == null) {
+//
+//            return ResponseEntity.notFound().build();
+//        }
+//
+//        return ResponseEntity.created();
+//    }
 }
